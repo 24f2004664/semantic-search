@@ -1,0 +1,58 @@
+Authentication uses OAuth 2.0 with bearer access tokens in the Authorization header.
+Access tokens expire after 60 minutes and must be refreshed using the refresh token endpoint.
+To authenticate, send a POST request to /auth/login with email and password credentials.
+The /auth/refresh endpoint issues a new access token using a valid refresh token.
+Multi-factor authentication can be enabled per user via the /auth/mfa/enable endpoint.
+The /users endpoint allows administrators to create new users with role assignments.
+To retrieve user details, send a GET request to /users/{userId}.
+User passwords must meet complexity requirements including uppercase, lowercase, number, and symbol.
+The /users/{userId} endpoint supports PATCH requests for partial profile updates.
+Soft deletion of users is performed using DELETE /users/{userId}, which marks the account inactive.
+Role-based access control (RBAC) restricts endpoints based on assigned user roles.
+Admin endpoints require the admin role and a valid bearer token.
+The /organizations endpoint creates a new tenant organization in the system.
+Each organization has isolated data scoped by organizationId.
+API requests must include the X-Organization-ID header for multi-tenant environments.
+Rate limiting is enforced at 100 requests per minute per API key.
+When rate limits are exceeded, the API returns HTTP 429 Too Many Requests.
+Pagination is implemented using query parameters limit and offset.
+The maximum allowed page size is 100 records per request.
+The /billing/plans endpoint lists all available subscription plans.
+To subscribe to a plan, send POST /billing/subscribe with planId and paymentMethodId.
+The /billing/invoices endpoint retrieves all invoices for the authenticated organization.
+Invoice PDFs can be downloaded from /billing/invoices/{invoiceId}/download.
+Webhooks notify external systems about subscription changes and user events.
+Webhook endpoints must respond with HTTP 200 within 5 seconds to avoid retries.
+Webhook payloads are signed using an HMAC SHA256 signature in the X-Signature header.
+The /files/upload endpoint supports multipart/form-data for file uploads.
+Uploaded files are stored securely and encrypted at rest.
+File metadata can be retrieved using GET /files/{fileId}.
+To delete a file, send DELETE /files/{fileId}.
+Audit logs are available via GET /audit/logs for compliance tracking.
+Audit logs include user actions, timestamps, and IP addresses.
+The /reports/usage endpoint generates API usage statistics for an organization.
+Usage reports can be filtered by date range using startDate and endDate query parameters.
+The system supports API keys for service-to-service authentication.
+API keys can be generated from the /apikeys endpoint.
+Inactive API keys can be revoked using DELETE /apikeys/{keyId}.
+The /notifications endpoint allows sending in-app notifications to users.
+Email notifications are triggered automatically for billing events.
+Password reset links are generated using POST /auth/forgot-password.
+The password reset endpoint requires a valid reset token and new password.
+The system enforces HTTPS for all production API requests.
+CORS settings can be configured per organization for browser-based integrations.
+The /integrations endpoint lists third-party integrations enabled for the tenant.
+To enable Slack integration, send POST /integrations/slack with webhook URL.
+System health status can be checked via GET /health.
+The /metrics endpoint exposes application performance metrics.
+Bulk user import is supported via POST /users/import with CSV file upload.
+The import process validates email uniqueness before creating accounts.
+Data exports can be requested using POST /exports with exportType parameter.
+Exports are processed asynchronously and status can be checked via GET /exports/{exportId}.
+The /settings endpoint allows updating organization-level configuration.
+Feature flags can be enabled per organization using PATCH /settings/features.
+Session management endpoints allow administrators to revoke active user sessions.
+The /sessions endpoint lists currently active sessions for a user.
+Security policies can enforce IP allowlisting at the organization level.
+The API returns structured error responses with code, message, and details fields.
+All timestamps returned by the API are in ISO 8601 UTC format.
